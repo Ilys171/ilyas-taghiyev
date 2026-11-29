@@ -7,11 +7,8 @@ const removedProjects = [
   'numbers-club',
   'science-club',
   'stem-van-thuis',
-  'click',
   'school-voice',
-  'loomlock',
   'wolbacaspian',
-  'azerbaijan-childrens-foundation',
 ];
 
 export default defineConfig({

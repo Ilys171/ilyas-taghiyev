@@ -1,7 +1,7 @@
 /**
  * All site content lives in this file. Components only render it.
  *
- * Source of truth: Ilyas's CV (private/Ilyas_Taghiyev_UC_Activities.pdf).
+ * Source of truth: Ilyas's CV (private/Ilyas_Taghiyev_UC_Activities-1.pdf).
  * Rules for editing:
  * - Every fact, number, title and role must appear in the CV. Nothing else.
  * - Typography: curly quotes “ ” ’, en dash – for ranges, and a
@@ -164,13 +164,12 @@ const press = {
 } satisfies Record<string, ExternalLink>;
 
 /**
- * The 7 projects on the site, in Ilyas's order (2026-11-24, revised): the
- * strongest first, work with children first. Category colours: learning,
- * health, communities & accessibility.
- * Removed on purpose: Numbers Club, Science Club, Stem van Thuis, CLICK,
- * School Voice, LoomLock, WolbaCaspian, Azerbaijan Children’s Foundation.
- * Their old URLs redirect to /#projects (astro.config.mjs).
- * Nothing from recommendation letters appears here.
+ * Every project in the CV, each with its own page. The first 7 are in
+ * Ilyas's order (2026-11-24, revised): strongest first, work with children
+ * first; the rest follow (2026-11-29). Category colours: learning, health,
+ * communities & accessibility. The research paper has its own section.
+ * Old URLs of projects no longer in the CV redirect to /#projects
+ * (astro.config.mjs). Nothing from recommendation letters appears here.
  */
 export const projects: Project[] = [
   {
@@ -179,7 +178,7 @@ export const projects: Project[] = [
     category: 'learning',
     summary: 'A free, hands-on math program for children with ADHD, aged 5–9.',
     audience: `Children aged 5–9 with${nb}ADHD`,
-    grades: 'Grades 10–11',
+    grades: 'Grades 9–11',
     time: `6${nb}hr/wk · 32${nb}wk/yr`,
     role: 'Founder',
     facts: [
@@ -286,7 +285,7 @@ export const projects: Project[] = [
       { value: '6', label: 'prototypes' },
       { value: '5', label: 'regions' },
     ],
-    recognition: ['Showcased at the National Carpet Museum', 'Recognized by the Ministry of Culture'],
+    recognition: ['Showcased at the National Carpet Museum', 'Letter of Appreciation from the Ministry of Culture of Azerbaijan'],
     links: [press.rehandAzertac],
     detail: {
       builtTitle: 'What we built',
@@ -300,23 +299,23 @@ export const projects: Project[] = [
     slug: 'sessiz-sifaris',
     title: 'Sessiz Sifaris',
     category: 'community',
-    summary: 'QR ordering that lets guests with speech or language barriers order without speaking.',
-    audience: 'Restaurant guests with speech or language barriers',
+    summary: 'A picture menu that lets Deaf customers and guests with speech barriers order without speaking.',
+    audience: 'Deaf customers and guests with speech barriers',
     grades: 'Grades 10–11',
     time: `5${nb}hr/wk · 10${nb}wk/yr`,
-    role: 'Co-founder',
+    role: 'Co-founder · training lead',
     facts: [
-      { value: '300+', label: 'orders placed' },
-      { value: '2', label: 'pilot sites' },
-      { value: '20', label: 'supervisors trained' },
+      { value: '300+', label: 'orders logged at two branches' },
+      { value: '20', label: 'Burger Factory staff trained' },
     ],
+    recognition: ['Recognized by the CMO of McDonald’s Azerbaijan'],
     links: [{ label: 'sessizsifaris.com', href: 'https://sessizsifaris.com', kind: 'website' }],
     detail: {
       builtTitle: 'What we built',
       built:
-        'A QR ordering system that lets guests with speech or language barriers order without speaking at McDonald’s and KFC in Azerbaijan. I trained 20 supervisors to support its use.',
+        'A picture menu that lets Deaf customers and guests with speech barriers order without speaking. I trained 20 Burger Factory staff to support its use.',
       measuredTitle: 'Results',
-      measured: 'Guests placed 300+ orders at 2 pilot sites, and a third branch adopted the system on its own.',
+      measured: 'Staff brought it to a second branch on their own, and the two branches logged 300+ orders.',
     },
   },
   {
@@ -327,7 +326,7 @@ export const projects: Project[] = [
     audience: 'Athletes',
     grades: 'Grades 10–11',
     time: `5${nb}hr/wk · 16${nb}wk/yr`,
-    role: 'Software developer · user trainer',
+    role: 'Software developer',
     facts: [
       { value: 'Movement & heart rate', label: 'readings turned into data athletes can review' },
       { value: 'Sabah FC', label: 'core functions tested with club personnel' },
@@ -338,29 +337,143 @@ export const projects: Project[] = [
         'Software and a dashboard that turn a screen-free band’s movement and heart-rate readings into data athletes can review.',
       measuredTitle: 'How we tested it',
       measured:
-        'I trained users and tested the core functions with Sabah FC personnel, connecting development with field testing.',
+        'I tested the prototype on people, taught them to use it, and assessed its core functions with Sabah FC personnel.',
     },
   },
-];
-
-/**
- * “More work with children”: child-related CV projects without a website,
- * shown as a compact list (no links, no pages, no facts beyond one sentence).
- * Only projects that are in the CV. Numbers Club, Science Club and School
- * Voice are not in the CV, so they are not listed.
- */
-export const moreWork: { title: string; grades: string; summary: string }[] = [
   {
-    title: 'Stem van Thuis',
-    grades: 'Grades 10–11',
+    slug: 'golos-iz-doma',
+    title: 'Golos iz Doma',
+    category: 'community',
     summary:
-      'A picture-card system that helps toddlers in Dutch daycares express basic needs before they learn Dutch, with QR codes that play a parent’s recorded voice.',
+      'Picture cards with QR codes that play a parent’s recorded voice, so toddlers can express basic needs before they learn Russian.',
+    audience: 'Toddlers in Russian-language daycares',
+    grades: 'Grades 10–11',
+    time: `6${nb}hr/wk · 18${nb}wk/yr`,
+    role: 'Founder',
+    facts: [
+      { value: '200+', label: 'toddlers reached' },
+      { value: '12', label: 'picture cards for food, sleep and pain' },
+      { value: `18${nb}weeks`, label: 'pilot' },
+    ],
+    links: [],
+    detail: {
+      built:
+        'Golos iz Doma (“Voice from Home”) is a picture-card system bridging language barriers in Russian-language daycares. I designed 12 picture cards for food, sleep and pain. Toddlers point to a card, and its QR code plays a parent’s recorded voice, so they can express themselves before learning Russian.',
+      measuredTitle: 'Results',
+      measured:
+        'Over an 18-week pilot, I tested and refined the cards with teachers and families until the youngest could use them, reaching 200+ toddlers in Russian-language daycares.',
+    },
   },
   {
+    slug: 'click',
     title: 'CLICK: Children Rewrite the Instructions',
-    grades: 'Grade 11',
+    category: 'learning',
     summary:
-      'An online pilot, started at the invitation of the Romanian Embassy in Azerbaijan, that helps Roma children in Romania build digital independence through computing, English and AI-literacy tutorials.',
+      'Regular sessions that give Azerbaijani children at a school in Moldova practical skills in AI, programming and digital literacy.',
+    audience: 'Azerbaijani children at a school in Moldova',
+    grades: 'Grade 11',
+    time: `3${nb}hr/wk · 12${nb}wk/yr`,
+    role: 'Mentor',
+    facts: [
+      { value: 'AI literacy', label: 'how AI tools work and where they make mistakes' },
+      { value: 'Programming basics', label: 'first coding exercises, step by step' },
+      { value: 'Online safety & data literacy', label: 'protecting accounts, reading simple charts, checking numbers' },
+    ],
+    links: [],
+    detail: {
+      builtTitle: 'What I teach',
+      built:
+        'CLICK is an educational program at a school for Azerbaijani children in Moldova, where student mentors run regular sessions in financial literacy, digital literacy, AI and programming. As a mentor, I teach AI literacy, programming basics, online safety and data literacy. I explain how AI tools work and where they make mistakes, guide first coding exercises step by step, show students how to protect their accounts, and teach them to read simple charts and check numbers.',
+    },
+  },
+  {
+    slug: 'azerbaijan-childrens-foundation',
+    title: 'Azerbaijan Children’s Foundation',
+    category: 'community',
+    summary:
+      'Digital team work for a national children’s charity: registration forms, announcements and presentations for children’s events.',
+    audience: 'Children and families supported by the foundation',
+    grades: 'Grade 11',
+    time: `4${nb}hr/wk · 12${nb}wk/yr`,
+    role: 'Digital team member',
+    facts: [
+      { value: 'Registration forms', label: 'built for children’s events' },
+      { value: 'Announcements & presentations', label: 'prepared for children’s events' },
+      { value: 'Online & in person', label: 'guiding participants and managing on-site technology' },
+    ],
+    links: [{ label: 'azuf.az', href: 'https://azuf.az', kind: 'website' }],
+    detail: {
+      builtTitle: 'What I do',
+      built:
+        'A national charity in Azerbaijan supporting children’s wellbeing through recreation for vulnerable families, digital literacy and online safety lessons for primary pupils, and opportunities for schoolchildren to develop creative talents. On its digital team, I connect technical work with community service: building registration forms, creating announcements and preparing presentations for children’s events. I also guide participants and manage on-site technology, supporting families both online and in person.',
+    },
+  },
+  {
+    slug: 'juhuri-ai',
+    title: 'JUHURI AI',
+    category: 'community',
+    summary: 'A community project in Baku and Quba preserving Juhuri, the endangered language of the Mountain Jews.',
+    audience: 'Mountain Jewish families in Baku and Quba',
+    grades: 'Grade 11',
+    time: `4${nb}hr/wk · 16${nb}wk/yr`,
+    role: 'IT lead',
+    facts: [
+      { value: 'Searchable word list', label: 'with a practice mode' },
+      { value: 'Guide to Juhuri sounds', label: 'built into the website' },
+      { value: 'Checked by elders', label: 'words families add stay unverified until an elder checks them' },
+    ],
+    links: [],
+    detail: {
+      builtTitle: 'What I built',
+      built:
+        'JUHURI AI: Preserving the Language of the Mountain Jews is a student-led project in Baku and Quba. Grandchildren record their grandparents, elders correct the words, and AI translates each story into Azerbaijani, Russian and English. As IT lead, I built the whole website: a searchable word list with a practice mode, a guide to Juhuri sounds, and a form where families add words that stay unverified until an elder checks them.',
+      measuredTitle: 'With families',
+      measured:
+        'I also work with children, helping them record their grandparents and practice the words, and I test how well speech models recognize Juhuri.',
+    },
+  },
+  {
+    slug: 'loomlock',
+    title: 'LoomLock',
+    category: 'community',
+    summary: 'A kinship-aware security system that turns family roles into website permissions for family carpet businesses.',
+    audience: 'Artisan families with carpet businesses',
+    grades: 'Grades 10–11',
+    time: `7${nb}hr/wk · 8${nb}wk/yr`,
+    role: 'Co-founder · software developer · training lead',
+    facts: [
+      { value: '100+', label: 'artisan families trained' },
+      { value: '3', label: 'regions' },
+      { value: 'Family roles', label: 'become permissions: teens manage online sales, adults control payments' },
+    ],
+    links: [],
+    detail: {
+      builtTitle: 'What I built',
+      built:
+        'LoomLock is a kinship-aware security system that turns family roles into website permissions: teens manage online sales while adults control payments. I built these safeguards for family carpet businesses.',
+      measuredTitle: 'Training',
+      measured: 'I led hands-on digital security training for 100+ artisan families across 3 regions.',
+    },
+  },
+  {
+    slug: 'smart-fertilizer',
+    title: 'Smart Fertilizer',
+    category: 'community',
+    summary: 'An autonomous smart fertilization system that helps farmers optimize fertilizer use and reduce waste.',
+    audience: 'Farmers',
+    grades: 'Grades 9–10',
+    time: `4${nb}hr/wk · 10${nb}wk/yr`,
+    role: 'Team member · T.R.E.E Group',
+    facts: [
+      { value: 'Soil moisture sensors + ESP32', label: 'monitor soil and trigger dispensing when needed' },
+      { value: 'Solar & piezoelectric', label: 'energy harvesting with supercapacitor storage' },
+    ],
+    links: [],
+    detail: {
+      builtTitle: 'What we built',
+      built:
+        'Our team, T.R.E.E Group, built an autonomous smart fertilization system that helps farmers optimize fertilizer use and reduce waste. Soil moisture sensors and an ESP32 microcontroller monitor soil conditions and trigger automated dispensing when needed. Solar and piezoelectric energy harvesting with supercapacitor storage reduces dependence on external power.',
+    },
   },
 ];
 
@@ -385,14 +498,18 @@ export const research = {
 };
 
 /**
- * Academic honors (Academics section). Only academic awards that are in the CV:
- * essay competitions, olympiads, academic prizes. The CV has one.
+ * Academic honors (Academics section). Only academic awards that are in the CV.
  */
 export const academicHonors = [
   {
     title: 'John Locke Institute Global Essay Prize: Commended',
     meta: 'Science & Technology essay · Grade 10 · International',
     note: 'An essay arguing that politeness toward AI matters because it rehearses habits we carry into human relationships.',
+  },
+  {
+    title: 'ANAS: Bird Migration Study on Pirallahi Island',
+    meta: 'Publication · Grade 9 · National',
+    note: 'In summer 2024 I studied bird migration routes on Pirallahi Island in the Caspian Sea and documented them in photo reports, which the Azerbaijan National Academy of Sciences published.',
   },
 ];
 
@@ -405,7 +522,8 @@ export const honors: { title: string; project: string }[] = [
   { title: 'Selected nationally to present MathRoutes on Medeniyyet TV', project: 'mathroutes' },
   { title: 'Selected by the South Korean Embassy for its event', project: 'kumiho-hunters' },
   { title: 'Showcased at the National Carpet Museum', project: 'rehand-loom' },
-  { title: 'Recognized by the Ministry of Culture of Azerbaijan', project: 'rehand-loom' },
+  { title: 'Letter of Appreciation from the Ministry of Culture of Azerbaijan', project: 'rehand-loom' },
+  { title: 'Recognized by the CMO of McDonald’s Azerbaijan', project: 'sessiz-sifaris' },
 ];
 
 /** Public media coverage with a link. */

@@ -26,7 +26,7 @@ No light/dark switching. The single theme is the chalkboard. **No Greek letters 
 
 Hairlines are chalk at 16% alpha (`--border`), stronger rules at 42% (`--border-strong`). Every text and accent colour passes WCAG AA on both the board and raised panels (all ≥ 5.5 : 1). Accents are crayons: they mark categories and the one hidden dot, never large fills. The favicon, share image (public/og.png) and theme-color use the same board colour; the Korczak static images are transparent and sit on whatever board is behind them.
 
-**Chalk dust:** a 2.5 KB static tile (public/images/chalk.webp) repeated over the board at very low alpha. It never animates.
+**Board surface:** flat board colour, no texture. The chalk-dust tile was removed on purpose (2026-11-29): no dots or speckle over the background.
 
 ## 3. Typography
 
@@ -50,8 +50,8 @@ Scale (fluid 360 → 1440px, tokens in src/styles/global.css): `--step--2` 12.5�
 ## 5. Page order and components
 
 1. **Intro** (first screen, a calling card): name; who Ilyas is and what he does; “I want to study Statistics & Data Science …”; a small record (School · Based in · Graduating) instead of a dotted eyebrow; a 4:5 photo slot (src/assets/ilyas.jpg, soft board/chalk duotone, alt “Ilyas Taghiyev”; a chalk-outlined placeholder until it exists); quiet scroll cue.
-2. **Janusz Korczak**: pinned scene; dots assemble into the halftone portrait (as large as the screen allows); one orange dot on the chest; then quote, motto, subline line by line. Static image for reduced motion / no JS. Alt: “Portrait of Janusz Korczak, 1927”. No Greek letters, no law or justice imagery.
-3. **Projects** (exactly 7, strongest first, children first: MathRoutes, Kumiho Hunters, SoleShift Kids, The Youth Collective, ReHand Loom, Sessiz Sifaris, Athena Band). Category colour, title, grades as in the CV, one sentence, 2–3 CV facts, link buttons (↗, new tab). A chalk thread connects the nodes. Detail page per project; removed project URLs redirect to /#projects. Below: “More work with children” (CV projects without a website; name, grades, one sentence).
+2. **Janusz Korczak**: the finished halftone portrait as a static image (as large as the screen allows), one orange dot on the chest, then quote, motto and subline. No pinning or scroll animation. Alt: “Portrait of Janusz Korczak, 1927”. No Greek letters, no law or justice imagery.
+3. **Projects**: every project in the CV, each with a detail page. First the 7 in Ilyas’s order (MathRoutes, Kumiho Hunters, SoleShift Kids, The Youth Collective, ReHand Loom, Sessiz Sifaris, Athena Band), then Golos iz Doma, CLICK, Azerbaijan Children’s Foundation, JUHURI AI, LoomLock, Smart Fertilizer. Category colour, title, grades as in the CV, one sentence, 2–3 CV facts, link buttons (↗, new tab). A static chalk thread connects the nodes. URLs of projects no longer in the CV redirect to /#projects.
 4. **Research**: the paper panel plus a 100-dot grid (1 dot = 1% of squared forecast error): 77 filled, 18 orange rings (the 77–95% range across portfolios and models), 5 empty (correlation surprises).
 5. **Recognition**: not a timeline. Honors and selections as statements tagged with their project; media coverage as link cards. Nothing from recommendation letters.
 6. **Academics**: SAT, ACT, IELTS (exactly as supplied) and academic honors from the CV.
@@ -62,11 +62,11 @@ Navigation follows page order (Projects, Research, Recognition, Academics, Conta
 
 ## 6. Motion
 
-GSAP + ScrollTrigger + Lenis as one system (src/scripts/motion.ts).
+GSAP only (src/scripts/motion.ts). **No scroll animations** (removed 2026-11-29): no smooth-scroll library, no pinning, no scroll-triggered reveals, count-ups, parallax or drawing. Native scrolling; every section is in its final state from the start.
 
-- Animate transform and opacity only (the portrait dots are drawn on a canvas). Exponential ease-out, no bounce. Entrances 0.5–0.8s; hovers 150–250ms.
-- One authored moment: the Korczak assembly. Everything else supports it: masked heading reveals, intro stagger, count-ups (once), the project thread, the research grid fill, light parallax on decoration, magnetic buttons.
-- `prefers-reduced-motion: reduce`: no Lenis, no motion, final states and final numbers shown. Content is never hidden without JS.
+- What remains: the intro on load (name stagger, underline draw), hover feedback (project node dots, buttons, title underline), page View Transitions.
+- Animate transform and opacity only. Exponential ease-out, no bounce. Entrances 0.5–0.8s; hovers 150–250ms.
+- `prefers-reduced-motion: reduce`: no motion at all. Content is never hidden without JS.
 - Target 60 fps on mid-range phones; Lighthouse mobile Performance ≥ 90, Accessibility ≥ 95.
 
 ## 7. Avoided on purpose

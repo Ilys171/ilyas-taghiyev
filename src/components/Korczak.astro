@@ -1,10 +1,7 @@
 ---
 /**
- * My symbol: Janusz Korczak. A halftone portrait made of chalk dots.
- * With motion: the stage pins and scattered dots assemble into the portrait
- * with scroll (src/scripts/korczak.ts), one dot turns orange, then the quote,
- * motto and subline reveal line by line.
- * Reduced motion or no JS: the finished portrait (static image) and all text.
+ * My symbol: Janusz Korczak. A halftone portrait made of chalk dots, shown
+ * as a static image (no scroll animation), then the quote, motto and subline.
  * Assets are built by scripts/korczak.mjs from the private source photo.
  */
 import { site } from '../data/content';
@@ -20,8 +17,7 @@ const pH = Math.round((phone.h * 640) / phone.w);
 ---
 
 <section id="korczak" class="korczak" aria-labelledby="korczak-title">
-  <div class="stage" data-korczak-stage>
-    <canvas class="dots" aria-hidden="true" data-korczak-canvas></canvas>
+  <div class="stage">
     <div class="wrap stage-inner">
       <div class="about-him">
         <h2 id="korczak-title" class="title" data-heading>Janusz Korczak</h2>
@@ -31,7 +27,7 @@ const pH = Math.round((phone.h * 640) / phone.w);
         </p>
         <p class="idea">Every project on this site starts from his idea: a child is a person today, not someday.</p>
       </div>
-      <figure class="portrait" data-korczak-frame>
+      <figure class="portrait">
         <picture>
           <source media="(max-width: 47.99rem)" srcset="/images/korczak-640.webp" width={pW} height={pH} />
           <img
@@ -65,20 +61,13 @@ const pH = Math.round((phone.h * 640) / phone.w);
     border-top: 1px solid var(--border);
   }
 
-  /* The stage is one screen tall; it is what pins while the dots assemble. */
+  /* The stage is one screen tall. */
   .stage {
     position: relative;
     height: 100svh;
     min-height: 34rem;
     padding-top: var(--header-h);
     overflow: hidden;
-  }
-  .dots {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
   }
   /* Phone: text, then the portrait as wide as the screen, then the caption. */
   .stage-inner {
@@ -137,10 +126,6 @@ const pH = Math.round((phone.h * 640) / phone.w);
   .portrait img {
     object-fit: contain;
     object-position: center;
-  }
-  /* While the canvas draws the portrait, the static image stays hidden. */
-  :global(.korczak-live) .portrait img {
-    visibility: hidden;
   }
   .caption {
     font-family: var(--font-mono);
