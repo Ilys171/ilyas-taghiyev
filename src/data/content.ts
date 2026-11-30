@@ -312,7 +312,7 @@ export const projects: Project[] = [
       { value: '5', label: 'regions' },
     ],
     recognition: ['Showcased at the National Carpet Museum', 'Letter of Appreciation from the Ministry of Culture of Azerbaijan'],
-    links: [press.rehandAzertac],
+    links: [{ label: 'rehand-loom.vercel.app', href: 'https://rehand-loom.vercel.app', kind: 'website' }, press.rehandAzertac],
     detail: {
       builtTitle: 'What we built',
       built:
@@ -450,7 +450,7 @@ export const projects: Project[] = [
       { value: 'Guide to Juhuri sounds', label: 'built into the website' },
       { value: 'Checked by elders', label: 'words families add stay unverified until an elder checks them' },
     ],
-    links: [],
+    links: [{ label: 'juhuriai.online', href: 'https://juhuriai.online', kind: 'website' }],
     detail: {
       builtTitle: 'What I built',
       built:
@@ -473,7 +473,7 @@ export const projects: Project[] = [
       { value: 'Soil moisture sensors + ESP32', label: 'monitor soil and trigger dispensing when needed' },
       { value: 'Solar & piezoelectric', label: 'energy harvesting with supercapacitor storage' },
     ],
-    links: [],
+    links: [{ label: 'treegroupco.com', href: 'https://treegroupco.com', kind: 'website' }],
     detail: {
       builtTitle: 'What we built',
       built:
