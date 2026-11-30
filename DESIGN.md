@@ -40,7 +40,7 @@ Hairlines are chalk at 16% alpha (`--border`), stronger rules at 42% (`--border-
 
 Self-hosted woff2 in public/fonts (Latin + Latin Extended, so Azerbaijani letters ə ğ ı ö ş ü ç render). The two above-the-fold files are preloaded; `font-display: swap`.
 
-Scale (fluid 360 → 1440px, tokens in src/styles/global.css): `--step--2` 12.5–13.5px … `--step-0` 17–18px body … `--step-6` 51–96px name. Display max 6rem; tracking no tighter than −0.03em. Body measure ≤ 68ch, line-height 1.6. Curly quotes, en dashes for ranges, non-breaking space between number and unit.
+Scale (fluid 360 → 1440px, tokens in src/styles/global.css): compact since 2026-12-01, about 12% smaller: `--step--2` 12–12.8px … `--step--1` 14–14.4px … `--step-0` 15–16px body … `--step-6` 45–84px name. Display max 5.25rem; tracking no tighter than −0.03em. Body measure ≤ 68ch, line-height 1.55. Body never below 15px on phones; buttons stay 44px tall. Large spacing steps (`--space-5` and up) are about 12% tighter too. Curly quotes, en dashes for ranges, non-breaking space between number and unit.
 
 ## 4. Layout
 

@@ -24,6 +24,7 @@ const d = p.detail;
 const sections = [
   { key: 'built', title: d.builtTitle ?? 'What I built', text: d.built },
   { key: 'measured', title: d.measuredTitle ?? 'What I measured', text: d.measured },
+  ...(d.more ?? []).map((m, i) => ({ key: `more-${i}`, title: m.title, text: m.text })),
 ].filter((s) => s.text);
 const isNumber = (v: string) => /^\d/.test(v);
 ---
@@ -37,10 +38,22 @@ const isNumber = (v: string) => /^\d/.test(v);
     <header class="head">
       <p class="meta-line">
         <span class="cat"><span class="cat-dot" aria-hidden="true"></span>{categories[p.category].label}</span>
-        <span>{p.grades}</span>
+        {p.grades && <span>{p.grades}</span>}
         {p.time && <span>{p.time}</span>}
       </p>
       <h1 id="title" style={`view-transition-name:t-${p.slug}`}>{p.title}</h1>
+      {
+        p.subtitle && (
+          <p class="subtitle">
+            {p.subtitle.split(' · ').map((part, i) => (
+              <>
+                {i > 0 && ' · '}
+                <span class="nowrap">{part}</span>
+              </>
+            ))}
+          </p>
+        )
+      }
       <p class="summary">{p.summary}</p>
       <dl class="kv">
         <div><dt>Role</dt><dd>{p.role}</dd></div>
@@ -162,6 +175,14 @@ const isNumber = (v: string) => /^\d/.test(v);
     letter-spacing: -0.025em;
     font-weight: 360;
     font-variation-settings: 'opsz' 144;
+  }
+  .subtitle .nowrap {
+    white-space: nowrap;
+  }
+  .subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--step-0);
+    color: var(--cat);
   }
   .summary {
     max-width: 30ch;

@@ -25,14 +25,30 @@ const isNumber = (v: string) => /^\d/.test(v);
 
   <article class="body" aria-labelledby={`p-${p.slug}`} data-reveal>
     <div class="head">
-      <p class="meta-line">
-        <span class="grades">{p.grades}</span>
-      </p>
+      {
+        p.grades && (
+          <p class="meta-line">
+            <span class="grades">{p.grades}</span>
+          </p>
+        )
+      }
       <h4 id={`p-${p.slug}`} class="title">
         <a href={`/projects/${p.slug}`} style={`view-transition-name:t-${p.slug}`}>
           <span class="title-text">{p.title}</span>
         </a>
       </h4>
+      {
+        p.subtitle && (
+          <p class="subtitle">
+            {p.subtitle.split(' · ').map((part, i) => (
+              <>
+                {i > 0 && ' · '}
+                <span class="nowrap">{part}</span>
+              </>
+            ))}
+          </p>
+        )
+      }
       <p class="summary">{p.summary}</p>
     </div>
 
@@ -174,6 +190,15 @@ const isNumber = (v: string) => /^\d/.test(v);
   }
   .title a:focus-visible {
     outline-offset: 6px;
+  }
+  .subtitle .nowrap {
+    white-space: nowrap;
+  }
+  .subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--cat);
   }
   .summary {
     max-width: 46ch;

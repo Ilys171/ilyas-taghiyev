@@ -46,8 +46,10 @@ export interface Project {
   summary: string;
   /** Who the project is for; shown as “For” on the project page. */
   audience?: string;
+  /** Short line under the title, e.g. the kind of project and its status. */
+  subtitle?: string;
   /** School grades during which Ilyas worked on it, as in the CV (no years). */
-  grades: string;
+  grades?: string;
   /** Time commitment, as in the CV (awards have none). */
   time?: string;
   role: string;
@@ -61,6 +63,8 @@ export interface Project {
     builtTitle?: string;
     measured?: string;
     measuredTitle?: string;
+    /** Further sections on the project page, in order. */
+    more?: { title: string; text: string }[];
   };
 }
 
@@ -171,6 +175,8 @@ const press = {
 /**
  * Every project in the CV, each with its own page, grouped by field in the
  * order of `categories` (2026-11-29); within a field, strongest first.
+ * Exception: The Twelfth Player is not in the CV; Ilyas supplied its text
+ * directly (2026-12-01). It is in development, so it has no results.
  * The research paper has its own section.
  * Old URLs of projects no longer in the CV redirect to /#projects
  * (astro.config.mjs). Nothing from recommendation letters appears here.
@@ -366,6 +372,37 @@ export const projects: Project[] = [
       measuredTitle: 'Training and use',
       measured:
         'I led hands-on digital security training for artisan families across 3 regions, and 100 families now use LoomLock to protect their carpet businesses.',
+    },
+  },
+  {
+    slug: 'the-twelfth-player',
+    title: 'The Twelfth Player',
+    subtitle: 'Sports Psychology Study · In development',
+    category: 'technology',
+    summary: 'An interactive study of how crowd noise, team reputation and match context sway refereeing decisions.',
+    role: 'Website and database developer',
+    facts: [
+      { value: '10', label: 'simulated football incidents each participant judges as referee' },
+      { value: 'Goal: 300 participants and 3,000 individual judgments', label: 'a goal, not a result: the study is in development' },
+      { value: 'React · Supabase · Vercel', label: 'with animated 2D football simulations' },
+    ],
+    // TODO: add the website link once the study is live. Do not link to a URL that does not exist yet.
+    links: [],
+    detail: {
+      builtTitle: 'The study',
+      built:
+        'The Twelfth Player investigates how crowd pressure, team loyalty and psychological biases influence sporting decisions. Participants act as referees and judge 10 simulated football incidents (penalties, fouls and controversial calls). Each participant sees a randomly assigned version of the same incident, with different crowd noise, team reputation or match context, so we can measure how context changes the decision. Responses are anonymous. Findings will be published through an interactive dashboard and a short research report.',
+      measuredTitle: 'My role',
+      measured:
+        'I am building the website and database, including the React interface, the Supabase database that stores every anonymous judgment, and the 2D football animations for the incidents.',
+      more: [
+        {
+          title: 'Team',
+          text: 'Research methodology and statistical analysis, website and database development (me), sports scenarios and participant recruitment.',
+        },
+        { title: 'Tools', text: 'React, Supabase, Vercel, animated 2D football simulations.' },
+        { title: 'Goal', text: 'Goal: 300 participants and 3,000 individual judgments.' },
+      ],
     },
   },
   {
