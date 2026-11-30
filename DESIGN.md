@@ -20,9 +20,11 @@ No light/dark switching. The single theme is the chalkboard. **No Greek letters 
 | `--board-raised` | `#272B45` | raised panels (research paper, menus) | n/a | n/a |
 | `--chalk` | `#F2EDE3` | text, portrait dots, lines | 13.39 : 1 | 11.86 : 1 |
 | `--chalk-muted` | `#AEB0C9` | secondary text, meta (lavender-grey, tuned to the indigo) | 7.33 : 1 | 6.49 : 1 |
-| `--orange` | `#F08A3C` | **learning** category; the hidden-child dot; text selection | 6.25 : 1 | 5.54 : 1 |
-| `--sky` | `#6CC3E6` | **health** category | 7.88 : 1 | 6.97 : 1 |
-| `--yellow` | `#F4C84A` | **communities & accessibility** category; focus ring | 9.83 : 1 | 8.70 : 1 |
+| `--orange` | `#F08A3C` | **education** field; the hidden-child dot; text selection | 6.25 : 1 | 5.54 : 1 |
+| `--sky` | `#6CC3E6` | **health** field | 7.88 : 1 | 6.97 : 1 |
+| `--yellow` | `#F4C84A` | **technology** field; focus ring | 9.83 : 1 | 8.70 : 1 |
+| `--rose` | `#F29CB6` | **community** field | 7.59 : 1 | 6.72 : 1 |
+| `--green` | `#8ED081` | **environment** field | 8.55 : 1 | 7.57 : 1 |
 
 Hairlines are chalk at 16% alpha (`--border`), stronger rules at 42% (`--border-strong`). Every text and accent colour passes WCAG AA on both the board and raised panels (all ≥ 5.5 : 1). Accents are crayons: they mark categories and the one hidden dot, never large fills. The favicon, share image (public/og.png) and theme-color use the same board colour; the Korczak static images are transparent and sit on whatever board is behind them.
 
@@ -51,7 +53,7 @@ Scale (fluid 360 → 1440px, tokens in src/styles/global.css): `--step--2` 12.5�
 
 1. **Intro** (first screen, a calling card): name; who Ilyas is and what he does; “I want to study Statistics & Data Science …”; a small record (School · Based in · Graduating) instead of a dotted eyebrow; a 4:5 photo slot (src/assets/ilyas.jpg, soft board/chalk duotone, alt “Ilyas Taghiyev”; a chalk-outlined placeholder until it exists); quiet scroll cue.
 2. **Janusz Korczak**: the finished halftone portrait as a static image (as large as the screen allows), one orange dot on the chest, then quote, motto and subline. No pinning or scroll animation. Alt: “Portrait of Janusz Korczak, 1927”. No Greek letters, no law or justice imagery.
-3. **Projects**: every project in the CV, each with a detail page. First the 7 in Ilyas’s order (MathRoutes, Kumiho Hunters, SoleShift Kids, The Youth Collective, ReHand Loom, Sessiz Sifaris, Athena Band), then Golos iz Doma, CLICK, Azerbaijan Children’s Foundation, JUHURI AI, LoomLock, Smart Fertilizer. Category colour, title, grades as in the CV, one sentence, 2–3 CV facts, link buttons (↗, new tab). A static chalk thread connects the nodes. URLs of projects no longer in the CV redirect to /#projects.
+3. **Projects**: every project in the CV, each with a detail page, divided into fields (2026-11-29): an index of fields (pill links with counts), then one block per field with a coloured heading, one line on what the field covers, and its projects joined by a static chalk thread. Broad fields in order: **Education** (MathRoutes, Kumiho Hunters, The Youth Collective, CLICK), **Health** (SoleShift Kids, ReHand Loom), **Technology** (Athena Band, LoomLock), **Community** (Golos iz Doma, Sessiz Sifaris, Azerbaijan Children’s Foundation, JUHURI AI), **Environment** (Smart Fertilizer, Bird Migration Study on Pirallahi Island). Each project: grades as in the CV, title, one sentence, 2–3 CV facts, link buttons (↗, new tab). `[data-cat]` sets `--cat` globally (global.css). URLs of projects no longer in the CV redirect to /#projects.
 4. **Research**: the paper panel plus a 100-dot grid (1 dot = 1% of squared forecast error): 77 filled, 18 orange rings (the 77–95% range across portfolios and models), 5 empty (correlation surprises).
 5. **Recognition**: not a timeline. Honors and selections as statements tagged with their project; media coverage as link cards. Nothing from recommendation letters.
 6. **Academics**: SAT, ACT, IELTS (exactly as supplied) and academic honors from the CV.

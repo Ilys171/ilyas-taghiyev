@@ -1,17 +1,26 @@
 /**
  * Projects list: the chalk thread and the hover dots.
  *
- * layoutThread()  always: fits the static thread from the first node to the last.
+ * layoutThread()  always: fits each field's static thread from its first node
+ *                 to its last.
  * initProjects()  motion only: on mouse hover a few dots leave the node and
  *                 settle back. Transform and opacity only.
  */
 import { gsap } from 'gsap';
 
 export function layoutThread() {
-  const wrap = document.querySelector<HTMLElement>('[data-thread]')?.parentElement;
-  const thread = document.querySelector<HTMLElement>('[data-thread]');
-  const nodes = document.querySelectorAll<HTMLElement>('[data-node]');
-  if (!wrap || !thread || nodes.length < 2) return;
+  document.querySelectorAll<HTMLElement>('[data-thread-wrap]').forEach(fitThread);
+}
+
+/** One thread per field: from the field's first node to its last. */
+function fitThread(wrap: HTMLElement) {
+  const thread = wrap.querySelector<HTMLElement>('[data-thread]');
+  const nodes = wrap.querySelectorAll<HTMLElement>('[data-node]');
+  if (!thread) return;
+  if (nodes.length < 2) {
+    thread.hidden = true;
+    return;
+  }
   const fit = () => {
     const w = wrap.getBoundingClientRect();
     const a = nodes[0].getBoundingClientRect();

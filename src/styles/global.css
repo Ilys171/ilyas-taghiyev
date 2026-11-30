@@ -84,14 +84,18 @@
   --board-raised: #272b45;
   --chalk: #f2ede3;
   --chalk-muted: #aeb0c9;
-  --orange: #f08a3c; /* learning */
+  --orange: #f08a3c; /* education */
   --sky: #6cc3e6; /* health */
-  --yellow: #f4c84a; /* communities & accessibility */
+  --yellow: #f4c84a; /* technology */
+  --rose: #f29cb6; /* community */
+  --green: #8ed081; /* environment */
 
-  /* Project categories (crayons) */
-  --cat-learning: var(--orange);
+  /* Project fields (crayons) */
+  --cat-education: var(--orange);
   --cat-health: var(--sky);
-  --cat-community: var(--yellow);
+  --cat-technology: var(--yellow);
+  --cat-community: var(--rose);
+  --cat-environment: var(--green);
 
   /* Roles (components use these) */
   --bg: var(--board);
@@ -431,6 +435,24 @@ main > section {
 }
 [data-count] {
   display: inline-block;
+}
+
+/* Field colour: anything carrying data-cat gets --cat for itself and its
+   children (dots, labels, nodes, buttons). */
+[data-cat='education'] {
+  --cat: var(--cat-education);
+}
+[data-cat='health'] {
+  --cat: var(--cat-health);
+}
+[data-cat='technology'] {
+  --cat: var(--cat-technology);
+}
+[data-cat='community'] {
+  --cat: var(--cat-community);
+}
+[data-cat='environment'] {
+  --cat: var(--cat-environment);
 }
 
 /* ---------------------------------------------------------------

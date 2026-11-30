@@ -24,13 +24,18 @@ export interface Fact {
   label: string;
 }
 
-export type Category = 'learning' | 'health' | 'community';
+export type Category = 'education' | 'health' | 'technology' | 'community' | 'environment';
 
-/** Category names. Colours are tokens in global.css (--cat-*). */
-export const categories: Record<Category, { label: string }> = {
-  learning: { label: 'Learning' },
-  health: { label: 'Health' },
-  community: { label: 'Communities & accessibility' },
+/**
+ * Broad fields, in page order. The Projects section is divided into one
+ * block per field. Colours are tokens in global.css (--cat-*).
+ */
+export const categories: Record<Category, { label: string; blurb: string }> = {
+  education: { label: 'Education', blurb: 'Programs that teach children new skills.' },
+  health: { label: 'Health', blurb: 'Screening, care and safer work.' },
+  technology: { label: 'Technology', blurb: 'Software and systems I built.' },
+  community: { label: 'Community', blurb: 'Helping people communicate, take part and keep their culture.' },
+  environment: { label: 'Environment', blurb: 'Farming and wildlife.' },
 };
 
 export interface Project {
@@ -43,8 +48,8 @@ export interface Project {
   audience?: string;
   /** School grades during which Ilyas worked on it, as in the CV (no years). */
   grades: string;
-  /** Time commitment, as in the CV. */
-  time: string;
+  /** Time commitment, as in the CV (awards have none). */
+  time?: string;
   role: string;
   /** 2–3 key facts, exactly as in the CV. Non-number facts where the CV has no numbers. */
   facts: Fact[];
@@ -164,10 +169,9 @@ const press = {
 } satisfies Record<string, ExternalLink>;
 
 /**
- * Every project in the CV, each with its own page. The first 7 are in
- * Ilyas's order (2026-11-24, revised): strongest first, work with children
- * first; the rest follow (2026-11-29). Category colours: learning, health,
- * communities & accessibility. The research paper has its own section.
+ * Every project in the CV, each with its own page, grouped by field in the
+ * order of `categories` (2026-11-29); within a field, strongest first.
+ * The research paper has its own section.
  * Old URLs of projects no longer in the CV redirect to /#projects
  * (astro.config.mjs). Nothing from recommendation letters appears here.
  */
@@ -175,7 +179,7 @@ export const projects: Project[] = [
   {
     slug: 'mathroutes',
     title: 'MathRoutes',
-    category: 'learning',
+    category: 'education',
     summary: 'A free, hands-on math program for children with ADHD, aged 5–9.',
     audience: `Children aged 5–9 with${nb}ADHD`,
     grades: 'Grades 9–11',
@@ -199,7 +203,7 @@ export const projects: Project[] = [
   {
     slug: 'kumiho-hunters',
     title: 'Kumiho Hunters',
-    category: 'learning',
+    category: 'education',
     summary: 'Online-safety lessons that teach primary-school children to spot scams and ask an adult before clicking.',
     audience: 'Primary-school children',
     grades: 'Grades 10–11',
@@ -223,6 +227,49 @@ export const projects: Project[] = [
       measuredTitle: 'What I measured',
       measured:
         'I analyzed the pre- and post-test scores. Using Hake’s normalized gain, I assessed progress relative to the improvement that was still possible, and identified the classes that needed a new approach.',
+    },
+  },
+  {
+    slug: 'youth-collective',
+    title: 'The Youth Collective',
+    category: 'education',
+    summary: 'Data-literacy and AI-ethics workshops where children test everyday claims with evidence.',
+    audience: 'Children in Azerbaijan',
+    grades: 'Grades 9–11',
+    time: `3${nb}hr/wk · 30${nb}wk/yr`,
+    role: 'Co-founder · Children’s Affairs Ambassador',
+    facts: [
+      { value: '400+', label: 'children so far' },
+      { value: 'Ecology, sports, health', label: 'where the claims come from' },
+      { value: 'AI tools', label: 'used critically, not blindly' },
+    ],
+    links: [{ label: 'youth-collective.com', href: 'https://youth-collective.com', kind: 'website' }],
+    detail: {
+      builtTitle: 'What I run',
+      built:
+        'A youth-led initiative in Azerbaijan where children explore ecology, sports and health through workshops and community projects. I lead its work for children: in data-literacy and AI-ethics workshops, children collect observations, test popular claims with examples from ecology, sports and health, and learn to use AI tools critically, not blindly.',
+    },
+  },
+  {
+    slug: 'click',
+    title: 'CLICK: Children Rewrite the Instructions',
+    category: 'education',
+    summary:
+      'Regular sessions that give Azerbaijani children at a school in Moldova practical skills in AI, programming and digital literacy.',
+    audience: 'Azerbaijani children at a school in Moldova',
+    grades: 'Grade 11',
+    time: `3${nb}hr/wk · 12${nb}wk/yr`,
+    role: 'Mentor',
+    facts: [
+      { value: 'AI literacy', label: 'how AI tools work and where they make mistakes' },
+      { value: 'Programming basics', label: 'first coding exercises, step by step' },
+      { value: 'Online safety & data literacy', label: 'protecting accounts, reading simple charts, checking numbers' },
+    ],
+    links: [],
+    detail: {
+      builtTitle: 'What I teach',
+      built:
+        'CLICK is an educational program at a school for Azerbaijani children in Moldova, where student mentors run regular sessions in financial literacy, digital literacy, AI and programming. As a mentor, I teach AI literacy, programming basics, online safety and data literacy. I explain how AI tools work and where they make mistakes, guide first coding exercises step by step, show students how to protect their accounts, and teach them to read simple charts and check numbers.',
     },
   },
   {
@@ -251,35 +298,14 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'youth-collective',
-    title: 'The Youth Collective',
-    category: 'learning',
-    summary: 'Data-literacy and AI-ethics workshops where children test everyday claims with evidence.',
-    audience: 'Children in Azerbaijan',
-    grades: 'Grades 9–11',
-    time: `3${nb}hr/wk · 30${nb}wk/yr`,
-    role: 'Co-founder · Children’s Affairs Ambassador',
-    facts: [
-      { value: '400+', label: 'children so far' },
-      { value: 'Ecology, sports, health', label: 'where the claims come from' },
-      { value: 'AI tools', label: 'used critically, not blindly' },
-    ],
-    links: [{ label: 'youth-collective.com', href: 'https://youth-collective.com', kind: 'website' }],
-    detail: {
-      builtTitle: 'What I run',
-      built:
-        'A youth-led initiative in Azerbaijan where children explore ecology, sports and health through workshops and community projects. I lead its work for children: in data-literacy and AI-ethics workshops, children collect observations, test popular claims with examples from ecology, sports and health, and learn to use AI tools critically, not blindly.',
-    },
-  },
-  {
     slug: 'rehand-loom',
     title: 'ReHand Loom',
-    category: 'community',
+    category: 'health',
     summary: 'A sensor glove that reads finger and wrist movement and pressure to study carpet weavers’ strain.',
     audience: 'Carpet weavers',
     grades: 'Grades 10–11',
     time: `10${nb}hr/wk · 25${nb}wk/yr`,
-    role: 'Co-founder · data lead',
+    role: 'Co-founder · data and user training lead',
     facts: [
       { value: '378', label: 'weavers trained' },
       { value: '6', label: 'prototypes' },
@@ -290,38 +316,16 @@ export const projects: Project[] = [
     detail: {
       builtTitle: 'What we built',
       built:
-        'A sensor glove that reads finger and wrist movement and pressure, to study weavers’ strain. As data lead, I built the pipeline that processes the glove’s readings.',
-      measuredTitle: 'Results',
-      measured: 'We refined 6 prototypes with weavers’ feedback and trained 378 weavers across 5 regions.',
-    },
-  },
-  {
-    slug: 'sessiz-sifaris',
-    title: 'Sessiz Sifaris',
-    category: 'community',
-    summary: 'A picture menu that lets Deaf customers and guests with speech barriers order without speaking.',
-    audience: 'Deaf customers and guests with speech barriers',
-    grades: 'Grades 10–11',
-    time: `5${nb}hr/wk · 10${nb}wk/yr`,
-    role: 'Co-founder · training lead',
-    facts: [
-      { value: '300+', label: 'orders logged at two branches' },
-      { value: '20', label: 'Burger Factory staff trained' },
-    ],
-    recognition: ['Recognized by the CMO of McDonald’s Azerbaijan'],
-    links: [{ label: 'sessizsifaris.com', href: 'https://sessizsifaris.com', kind: 'website' }],
-    detail: {
-      builtTitle: 'What we built',
-      built:
-        'A picture menu that lets Deaf customers and guests with speech barriers order without speaking. I trained 20 Burger Factory staff to support its use.',
-      measuredTitle: 'Results',
-      measured: 'Staff brought it to a second branch on their own, and the two branches logged 300+ orders.',
+        'A sensor glove that reads finger and wrist movement and pressure, to study weavers’ strain. As data and user training lead, I turned the glove’s raw finger, wrist and pressure signals into clear records showing where each weaver’s hand was under strain.',
+      measuredTitle: 'Training and results',
+      measured:
+        'I taught weavers across 5 regions how to put on and use the device, so their weaving sessions produced reliable data. We refined 6 prototypes with weavers’ feedback and trained 378 weavers across 5 regions, and presented the glove at the National Carpet Museum.',
     },
   },
   {
     slug: 'athena-band',
     title: 'Athena Band',
-    category: 'community',
+    category: 'technology',
     summary: 'Software and a dashboard that turn a screen-free band’s readings into data athletes can review.',
     audience: 'Athletes',
     grades: 'Grades 10–11',
@@ -338,6 +342,29 @@ export const projects: Project[] = [
       measuredTitle: 'How we tested it',
       measured:
         'I tested the prototype on people, taught them to use it, and assessed its core functions with Sabah FC personnel.',
+    },
+  },
+  {
+    slug: 'loomlock',
+    title: 'LoomLock',
+    category: 'technology',
+    summary: 'A kinship-aware security system that turns family roles into website permissions for family carpet businesses.',
+    audience: 'Artisan families with carpet businesses',
+    grades: 'Grades 10–11',
+    time: `7${nb}hr/wk · 8${nb}wk/yr`,
+    role: 'Co-founder · software developer · training lead',
+    facts: [
+      { value: '100+', label: 'artisan families trained' },
+      { value: '3', label: 'regions' },
+      { value: 'Family roles', label: 'become permissions: teens manage online sales, adults control payments' },
+    ],
+    links: [],
+    detail: {
+      builtTitle: 'What I built',
+      built:
+        'LoomLock is a kinship-aware security system that turns family roles into website permissions: teens manage online sales while adults control payments. I built these safeguards for family carpet businesses.',
+      measuredTitle: 'Training',
+      measured: 'I led hands-on digital security training for 100+ artisan families across 3 regions.',
     },
   },
   {
@@ -365,25 +392,26 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'click',
-    title: 'CLICK: Children Rewrite the Instructions',
-    category: 'learning',
-    summary:
-      'Regular sessions that give Azerbaijani children at a school in Moldova practical skills in AI, programming and digital literacy.',
-    audience: 'Azerbaijani children at a school in Moldova',
-    grades: 'Grade 11',
-    time: `3${nb}hr/wk · 12${nb}wk/yr`,
-    role: 'Mentor',
+    slug: 'sessiz-sifaris',
+    title: 'Sessiz Sifaris',
+    category: 'community',
+    summary: 'A picture menu that lets Deaf customers and guests with speech barriers order without speaking.',
+    audience: 'Deaf customers and guests with speech barriers',
+    grades: 'Grades 10–11',
+    time: `5${nb}hr/wk · 10${nb}wk/yr`,
+    role: 'Co-founder · training lead',
     facts: [
-      { value: 'AI literacy', label: 'how AI tools work and where they make mistakes' },
-      { value: 'Programming basics', label: 'first coding exercises, step by step' },
-      { value: 'Online safety & data literacy', label: 'protecting accounts, reading simple charts, checking numbers' },
+      { value: '300+', label: 'orders logged at two branches' },
+      { value: '20', label: 'Burger Factory staff trained' },
     ],
-    links: [],
+    recognition: ['Recognized by the CMO of McDonald’s Azerbaijan'],
+    links: [{ label: 'sessizsifaris.com', href: 'https://sessizsifaris.com', kind: 'website' }],
     detail: {
-      builtTitle: 'What I teach',
+      builtTitle: 'What we built',
       built:
-        'CLICK is an educational program at a school for Azerbaijani children in Moldova, where student mentors run regular sessions in financial literacy, digital literacy, AI and programming. As a mentor, I teach AI literacy, programming basics, online safety and data literacy. I explain how AI tools work and where they make mistakes, guide first coding exercises step by step, show students how to protect their accounts, and teach them to read simple charts and check numbers.',
+        'A picture menu that lets Deaf customers and guests with speech barriers order without speaking. I trained 20 Burger Factory staff to support its use.',
+      measuredTitle: 'Results',
+      measured: 'Staff brought it to a second branch on their own, and the two branches logged 300+ orders.',
     },
   },
   {
@@ -433,32 +461,9 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'loomlock',
-    title: 'LoomLock',
-    category: 'community',
-    summary: 'A kinship-aware security system that turns family roles into website permissions for family carpet businesses.',
-    audience: 'Artisan families with carpet businesses',
-    grades: 'Grades 10–11',
-    time: `7${nb}hr/wk · 8${nb}wk/yr`,
-    role: 'Co-founder · software developer · training lead',
-    facts: [
-      { value: '100+', label: 'artisan families trained' },
-      { value: '3', label: 'regions' },
-      { value: 'Family roles', label: 'become permissions: teens manage online sales, adults control payments' },
-    ],
-    links: [],
-    detail: {
-      builtTitle: 'What I built',
-      built:
-        'LoomLock is a kinship-aware security system that turns family roles into website permissions: teens manage online sales while adults control payments. I built these safeguards for family carpet businesses.',
-      measuredTitle: 'Training',
-      measured: 'I led hands-on digital security training for 100+ artisan families across 3 regions.',
-    },
-  },
-  {
     slug: 'smart-fertilizer',
     title: 'Smart Fertilizer',
-    category: 'community',
+    category: 'environment',
     summary: 'An autonomous smart fertilization system that helps farmers optimize fertilizer use and reduce waste.',
     audience: 'Farmers',
     grades: 'Grades 9–10',
@@ -473,6 +478,25 @@ export const projects: Project[] = [
       builtTitle: 'What we built',
       built:
         'Our team, T.R.E.E Group, built an autonomous smart fertilization system that helps farmers optimize fertilizer use and reduce waste. Soil moisture sensors and an ESP32 microcontroller monitor soil conditions and trigger automated dispensing when needed. Solar and piezoelectric energy harvesting with supercapacitor storage reduces dependence on external power.',
+    },
+  },
+  {
+    slug: 'bird-migration-pirallahi',
+    title: 'Bird Migration Study on Pirallahi Island',
+    category: 'environment',
+    summary: 'A season observing bird migration routes on Pirallahi Island in the Caspian Sea, documented in photo reports.',
+    grades: 'Grade 9',
+    role: 'Observer and photographer',
+    facts: [
+      { value: 'Summer 2024', label: 'a season of observation on Pirallahi Island' },
+      { value: 'Published by ANAS', label: 'the Azerbaijan National Academy of Sciences' },
+    ],
+    recognition: ['Photo reports published by the Azerbaijan National Academy of Sciences (ANAS)'],
+    links: [],
+    detail: {
+      builtTitle: 'What I did',
+      built:
+        'In summer 2024, I studied bird migration routes on Pirallahi Island in the Caspian Sea, observing the birds over the season and documenting what I saw through photographs. I organized these observations into photo reports, which the Azerbaijan National Academy of Sciences later published.',
     },
   },
 ];

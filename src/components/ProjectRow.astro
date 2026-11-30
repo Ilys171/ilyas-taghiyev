@@ -1,12 +1,12 @@
 ---
 /**
- * One project on the home page: a node on the chalk thread, then category and
- * grades, title, one sentence, 2–3 facts from the CV, and link buttons.
+ * One project inside its field on the home page: a node on the chalk thread,
+ * then grades, title, one sentence, 2–3 facts from the CV, and link buttons.
  * Mouse hover (src/scripts/projects.ts): a few dots leave the node in the
  * category colour and settle back. Hover, keyboard focus and the thread
  * reaching the project give the title a chalk underline.
  */
-import { categories, type Project } from '../data/content';
+import type { Project } from '../data/content';
 import Num from './Num.astro';
 
 interface Props {
@@ -26,14 +26,13 @@ const isNumber = (v: string) => /^\d/.test(v);
   <article class="body" aria-labelledby={`p-${p.slug}`} data-reveal>
     <div class="head">
       <p class="meta-line">
-        <span class="cat">{categories[p.category].label}</span>
         <span class="grades">{p.grades}</span>
       </p>
-      <h3 id={`p-${p.slug}`} class="title">
+      <h4 id={`p-${p.slug}`} class="title">
         <a href={`/projects/${p.slug}`} style={`view-transition-name:t-${p.slug}`}>
           <span class="title-text">{p.title}</span>
         </a>
-      </h3>
+      </h4>
       <p class="summary">{p.summary}</p>
     </div>
 
@@ -79,19 +78,12 @@ const isNumber = (v: string) => /^\d/.test(v);
 
 <style>
   .project {
-    --cat: var(--cat-learning);
     --button-accent: var(--cat);
     position: relative;
     display: grid;
     grid-template-columns: 2.25rem minmax(0, 1fr);
     column-gap: var(--space-3);
     padding-block: var(--space-6);
-  }
-  .project[data-cat='health'] {
-    --cat: var(--cat-health);
-  }
-  .project[data-cat='community'] {
-    --cat: var(--cat-community);
   }
 
   /* Node on the thread */
@@ -139,9 +131,6 @@ const isNumber = (v: string) => /^\d/.test(v);
     font-size: var(--step--1);
     line-height: 1.4;
     color: var(--muted);
-  }
-  .cat {
-    color: var(--cat);
   }
   .title {
     font-size: var(--step-4);

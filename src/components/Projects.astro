@@ -1,42 +1,67 @@
 ---
 /**
- * Projects: every project in the CV, in Ilyas's order, joined by one calm
- * static chalk thread (fitted by src/scripts/projects.ts). Each project's
- * node carries its category colour.
+ * Projects: every project in the CV, divided into broad fields (education,
+ * health, technology, community, environment). An index of the
+ * fields comes first; then one block per field with its own chalk thread
+ * (fitted by src/scripts/projects.ts). The field colour marks the heading,
+ * the nodes and the buttons.
  */
 import ProjectRow from './ProjectRow.astro';
 import Mark from './Mark.astro';
 import { projects, categories, type Category } from '../data/content';
-const cats = Object.entries(categories) as [Category, { label: string }][];
+
+const fields = (Object.keys(categories) as Category[])
+  .map((key) => ({ key, ...categories[key], items: projects.filter((p) => p.category === key) }))
+  .filter((f) => f.items.length > 0);
 ---
 
 <section id="projects" class="projects" aria-labelledby="projects-title">
   <Mark kind="histogram" class="mark-tr mark-mid" />
   <div class="wrap">
     <header class="intro">
-      <h2 id="projects-title" class="title" data-heading>Projects</h2>
-      <p class="lede">Every project from my CV, strongest first. The colour shows what each one works on.</p>
-      <ul class="legend" aria-label="Categories">
-        {
-          cats.map(([key, c]) => (
-            <li data-cat={key}>
-              <span class="dot" aria-hidden="true" />
-              {c.label}
-            </li>
-          ))
-        }
-      </ul>
+      <h2 id="projects-title" class="title">Projects</h2>
+      <p class="lede">Every project from my CV, grouped by field.</p>
+      <nav aria-label="Project fields">
+        <ul class="index">
+          {
+            fields.map((f) => (
+              <li data-cat={f.key}>
+                <a href={`#field-${f.key}`}>
+                  <span class="dot" aria-hidden="true" />
+                  <span class="index-label">{f.label}</span>
+                  <span class="index-n">{f.items.length}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </header>
 
-    <div class="list-wrap">
-      <div class="thread" aria-hidden="true" data-thread>
-        <span class="thread-base"></span>
-        <span class="thread-draw" data-thread-draw></span>
-      </div>
-      <ol class="list" data-thread-list>
-        {projects.map((project) => <ProjectRow project={project} />)}
-      </ol>
-    </div>
+    {
+      fields.map((f) => (
+        <section class="field" id={`field-${f.key}`} data-cat={f.key} aria-labelledby={`field-${f.key}-title`}>
+          <header class="field-head">
+            <h3 id={`field-${f.key}-title`} class="field-title">
+              <span class="dot" aria-hidden="true" />
+              {f.label}
+            </h3>
+            <p class="field-blurb">{f.blurb}</p>
+          </header>
+          <div class="list-wrap" data-thread-wrap>
+            <div class="thread" aria-hidden="true" data-thread>
+              <span class="thread-base" />
+              <span class="thread-draw" />
+            </div>
+            <ol class="list">
+              {f.items.map((project) => (
+                <ProjectRow project={project} />
+              ))}
+            </ol>
+          </div>
+        </section>
+      ))
+    }
   </div>
 </section>
 
@@ -48,7 +73,7 @@ const cats = Object.entries(categories) as [Category, { label: string }][];
   .intro {
     display: grid;
     gap: var(--space-3);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
   }
   .title {
     font-size: var(--step-5);
@@ -60,33 +85,79 @@ const cats = Object.entries(categories) as [Category, { label: string }][];
     font-size: var(--step-1);
     color: var(--muted);
   }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-  }
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6em;
-  }
-  .legend .dot {
+  .dot {
+    flex-shrink: 0;
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 50%;
-    background: var(--cat-learning);
-  }
-  .legend [data-cat='health'] .dot {
-    background: var(--cat-health);
-  }
-  .legend [data-cat='community'] .dot {
-    background: var(--cat-community);
+    background: var(--cat);
   }
 
-  /* The thread runs down the rail, through every node. Its top and height are
-     set from the node positions by projects.ts; this is the no-JS fallback. */
+  /* Index of fields: jump links with the number of projects in each. */
+  .index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .index a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: var(--step--1);
+    transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  }
+  .index-n {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .index a:hover {
+      border-color: var(--cat);
+      background: rgb(242 237 227 / 0.07);
+    }
+  }
+
+  /* One block per field. */
+  .field {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-strong);
+    scroll-margin-top: var(--header-h);
+  }
+  .field + .field {
+    margin-top: var(--space-6);
+  }
+  .field-head {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .field-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--step-3);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    font-weight: 380;
+    color: var(--cat);
+  }
+  .field-title .dot {
+    width: 0.55em;
+    height: 0.55em;
+  }
+  .field-blurb {
+    max-width: 52ch;
+    color: var(--muted);
+  }
+
+  /* The thread runs down the rail, through every node of the field. Its top
+     and height are set from the node positions by projects.ts; this is the
+     no-JS fallback. */
   .list-wrap {
     position: relative;
   }
@@ -109,7 +180,6 @@ const cats = Object.entries(categories) as [Category, { label: string }][];
   }
   .thread-draw {
     background: rgb(242 237 227 / 0.62);
-    transform-origin: top center;
   }
   .list {
     position: relative;
@@ -122,25 +192,20 @@ const cats = Object.entries(categories) as [Category, { label: string }][];
     .projects {
       padding-block: var(--space-9) var(--space-7);
     }
-    .intro {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      column-gap: var(--space-6);
+    .field {
+      padding-top: var(--space-7);
     }
-    .title {
-      grid-column: 1;
-    }
-    .lede {
-      grid-column: 1;
-    }
-    .legend {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      flex-direction: column;
-      align-self: end;
+    .field-head {
+      margin-left: calc(3rem + var(--space-4));
     }
     .thread {
       left: calc(3rem / 2 - 1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .index a {
+      transition: none;
     }
   }
 </style>

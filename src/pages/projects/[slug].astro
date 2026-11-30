@@ -38,7 +38,7 @@ const isNumber = (v: string) => /^\d/.test(v);
       <p class="meta-line">
         <span class="cat"><span class="cat-dot" aria-hidden="true"></span>{categories[p.category].label}</span>
         <span>{p.grades}</span>
-        <span>{p.time}</span>
+        {p.time && <span>{p.time}</span>}
       </p>
       <h1 id="title" style={`view-transition-name:t-${p.slug}`}>{p.title}</h1>
       <p class="summary">{p.summary}</p>
@@ -121,16 +121,9 @@ const isNumber = (v: string) => /^\d/.test(v);
 
 <style>
   .page {
-    --cat: var(--cat-learning);
     --button-accent: var(--cat);
     padding-top: var(--space-6);
     padding-bottom: var(--space-8);
-  }
-  .page[data-cat='health'] {
-    --cat: var(--cat-health);
-  }
-  .page[data-cat='community'] {
-    --cat: var(--cat-community);
   }
   .back {
     margin-bottom: var(--space-7);
@@ -262,17 +255,10 @@ const isNumber = (v: string) => /^\d/.test(v);
     font-size: var(--step--1);
   }
   .next {
-    --cat: var(--cat-learning);
     display: grid;
     justify-items: end;
     gap: var(--space-1);
     text-align: right;
-  }
-  .next[data-cat='health'] {
-    --cat: var(--cat-health);
-  }
-  .next[data-cat='community'] {
-    --cat: var(--cat-community);
   }
   .next-label {
     font-family: var(--font-mono);
