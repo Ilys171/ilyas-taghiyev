@@ -56,7 +56,7 @@ const found = Object.values(
             alt="Ilyas Taghiyev"
             formats={['avif', 'webp']}
             widths={[360, 540, 720, 960, 1200].filter((w) => w <= found.width)}
-            sizes="(min-width: 64rem) 26vw, 46vw"
+            sizes="(min-width: 64rem) 26vw, min(72vw, 18rem)"
             loading="eager"
             fetchpriority="high"
           />
@@ -188,7 +188,7 @@ const found = Object.values(
   .photo {
     order: -1;
     position: relative;
-    width: min(34%, 8.5rem);
+    width: min(72%, 18rem);
     aspect-ratio: 4 / 5;
     margin: 0;
     border-radius: var(--radius);
@@ -275,7 +275,7 @@ const found = Object.values(
     }
   }
 
-  /* Phone: photo first (small, left), then the copy, then the cue. */
+  /* Phone: photo first (large, left), then the copy, then the cue. */
   .inner {
     display: grid;
     align-content: end;
