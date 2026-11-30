@@ -183,9 +183,8 @@ const found = Object.values(
     color: var(--chalk);
   }
 
-  /* Photo of Ilyas: 4:5, lightly graded towards the board colours (a soft
-     duotone: shadows lift to the board colour, highlights warm to chalk). Until the
-     photo exists, a chalk-outlined frame with a faint label. */
+  /* Photo of Ilyas: 4:5, in its original colours (no filter or grading).
+     Until the photo exists, a chalk-outlined frame with a faint label. */
   .photo {
     order: -1;
     position: relative;
@@ -202,25 +201,6 @@ const found = Object.values(
     height: 100%;
     object-fit: cover;
     object-position: center 30%;
-    filter: grayscale(1) contrast(1.06);
-  }
-  .photo:not(.photo--empty)::before,
-  .photo:not(.photo--empty)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-  /* highlights -> chalk (multiply), shadows -> board colour (screen) */
-  .photo:not(.photo--empty)::before {
-    background: var(--chalk);
-    mix-blend-mode: multiply;
-  }
-  .photo:not(.photo--empty)::after {
-    background: var(--board);
-    mix-blend-mode: screen;
-    opacity: 0.85;
   }
   .photo--empty {
     display: grid;
