@@ -1,7 +1,7 @@
 /**
  * All site content lives in this file. Components only render it.
  *
- * Source of truth: Ilyas's CV (private/Ilyas_Taghiyev_UC_Activities-1.pdf).
+ * Source of truth: Ilyas's CV (private/Ilyas_Taghiyev_UC_Activities-3.pdf).
  * Rules for editing:
  * - Every fact, number, title and role must appear in the CV. Nothing else.
  * - Typography: curly quotes “ ” ’, en dash – for ranges, and a
@@ -265,7 +265,7 @@ export const projects: Project[] = [
       { value: 'Programming basics', label: 'first coding exercises, step by step' },
       { value: 'Online safety & data literacy', label: 'protecting accounts, reading simple charts, checking numbers' },
     ],
-    links: [],
+    links: [{ label: 'click-alpha-five.vercel.app', href: 'https://click-alpha-five.vercel.app', kind: 'website' }],
     detail: {
       builtTitle: 'What I teach',
       built:
@@ -358,7 +358,7 @@ export const projects: Project[] = [
       { value: '3', label: 'regions' },
       { value: 'Family roles', label: 'become permissions: teens manage online sales, adults control payments' },
     ],
-    links: [],
+    links: [{ label: 'loom-lock-project.vercel.app', href: 'https://loom-lock-project.vercel.app', kind: 'website' }],
     detail: {
       builtTitle: 'What I built',
       built:
@@ -441,23 +441,45 @@ export const projects: Project[] = [
     title: 'JUHURI AI',
     category: 'community',
     summary: 'A community project in Baku and Quba preserving Juhuri, the endangered language of the Mountain Jews.',
-    audience: 'Mountain Jewish families in Baku and Quba',
+    audience: 'Children from the Mountain Jewish community',
     grades: 'Grade 11',
     time: `4${nb}hr/wk · 16${nb}wk/yr`,
-    role: 'IT lead',
+    role: 'Co-founder · Children’s Language Education Lead',
     facts: [
-      { value: 'Searchable word list', label: 'with a practice mode' },
-      { value: 'Guide to Juhuri sounds', label: 'built into the website' },
-      { value: 'Checked by elders', label: 'words families add stay unverified until an elder checks them' },
+      { value: 'Game-based lessons', label: 'Juhuri sessions for children from the Mountain Jewish community' },
+      { value: 'Family word cards', label: 'cards with words from the children’s own families' },
+      { value: 'Interviews with elders', label: 'children collect the language, story by story' },
     ],
     links: [{ label: 'juhuriai.online', href: 'https://juhuriai.online', kind: 'website' }],
     detail: {
-      builtTitle: 'What I built',
+      builtTitle: 'What I do',
       built:
-        'JUHURI AI: Preserving the Language of the Mountain Jews is a student-led project in Baku and Quba. Grandchildren record their grandparents, elders correct the words, and AI translates each story into Azerbaijani, Russian and English. As IT lead, I built the whole website: a searchable word list with a practice mode, a guide to Juhuri sounds, and a form where families add words that stay unverified until an elder checks them.',
-      measuredTitle: 'With families',
+        'JUHURI AI: Preserving the Language of the Mountain Jews is a student-led community project in Baku and Quba. Grandchildren record their grandparents, elders correct the words, and AI translates each story into Azerbaijani, Russian and English. As co-founder and Children’s Language Education Lead, I design game-based Juhuri lessons and run sessions for children from the Mountain Jewish community.',
+      measuredTitle: 'Learning from family',
       measured:
-        'I also work with children, helping them record their grandparents and practice the words, and I test how well speech models recognize Juhuri.',
+        'I create cards with family words and help children interview older relatives, so every child learns the language and also collects it, story by story, from their own family.',
+    },
+  },
+  {
+    slug: 'ministry-of-unreachable-things',
+    title: 'The Ministry of Unreachable Things',
+    category: 'community',
+    summary:
+      'A child-led design initiative where preschoolers find the obstacles in their day and draw inventions to fix them.',
+    audience: 'Preschoolers at Liderland preschool',
+    grades: 'Grade 11',
+    time: `4${nb}hr/wk · 12${nb}wk/yr`,
+    role: 'Co-founder · Preschool Engagement Lead',
+    facts: [
+      { value: 'Hands-on workshops', label: 'preschoolers find the obstacles in their own day' },
+      { value: 'Drawn inventions', label: 'children draw fixes and suggest improvements' },
+      { value: 'A direct say', label: 'even for children too young to write' },
+    ],
+    links: [{ label: 'unreachable-things.site', href: 'https://unreachable-things.site', kind: 'website' }],
+    detail: {
+      builtTitle: 'What I do',
+      built:
+        'A child-led design initiative with Liderland preschool, giving young children a direct voice in solving accessibility problems. As co-founder and Preschool Engagement Lead, I build hands-on workshops where preschoolers find the obstacles in their own day, draw inventions to fix them and suggest improvements. I design playful activities and feedback sessions so that even children too young to write get a direct say in solving the accessibility problems they face.',
     },
   },
   {
