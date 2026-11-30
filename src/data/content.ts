@@ -1,7 +1,7 @@
 /**
  * All site content lives in this file. Components only render it.
  *
- * Source of truth: Ilyas's CV (private/Ilyas_Taghiyev_UC_Activities-3.pdf).
+ * Source of truth: Ilyas's CV (private/Ilyas_Taghiyev_UC_Activities-4.pdf).
  * Rules for editing:
  * - Every fact, number, title and role must appear in the CV. Nothing else.
  * - Typography: curly quotes “ ” ’, en dash – for ranges, and a
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     category: 'education',
     summary: 'A free, hands-on math program for children with ADHD, aged 5–9.',
     audience: `Children aged 5–9 with${nb}ADHD`,
-    grades: 'Grades 9–11',
+    grades: 'Grades 10–11',
     time: `6${nb}hr/wk · 32${nb}wk/yr`,
     role: 'Founder',
     facts: [
@@ -352,19 +352,20 @@ export const projects: Project[] = [
     audience: 'Artisan families with carpet businesses',
     grades: 'Grades 10–11',
     time: `7${nb}hr/wk · 8${nb}wk/yr`,
-    role: 'Co-founder · software developer · training lead',
+    role: 'Co-founder · security system developer · training lead',
     facts: [
-      { value: '100+', label: 'artisan families trained' },
-      { value: '3', label: 'regions' },
+      { value: '100', label: 'families now use LoomLock to protect their carpet businesses' },
+      { value: '3', label: 'regions with hands-on security training' },
       { value: 'Family roles', label: 'become permissions: teens manage online sales, adults control payments' },
     ],
     links: [{ label: 'loom-lock-project.vercel.app', href: 'https://loom-lock-project.vercel.app', kind: 'website' }],
     detail: {
       builtTitle: 'What I built',
       built:
-        'LoomLock is a kinship-aware security system that turns family roles into website permissions: teens manage online sales while adults control payments. I built these safeguards for family carpet businesses.',
-      measuredTitle: 'Training',
-      measured: 'I led hands-on digital security training for 100+ artisan families across 3 regions.',
+        'I co-founded LoomLock and built its kinship-aware security system, which turns family roles into website permissions: teens manage online sales while adults control payments.',
+      measuredTitle: 'Training and use',
+      measured:
+        'I led hands-on digital security training for artisan families across 3 regions, and 100 families now use LoomLock to protect their carpet businesses.',
     },
   },
   {
@@ -448,7 +449,7 @@ export const projects: Project[] = [
     facts: [
       { value: 'Game-based lessons', label: 'Juhuri sessions for children from the Mountain Jewish community' },
       { value: 'Family word cards', label: 'cards with words from the children’s own families' },
-      { value: 'Interviews with elders', label: 'children collect the language, story by story' },
+      { value: '300', label: 'children helped to interview older relatives' },
     ],
     links: [{ label: 'juhuriai.online', href: 'https://juhuriai.online', kind: 'website' }],
     detail: {
@@ -457,7 +458,7 @@ export const projects: Project[] = [
         'JUHURI AI: Preserving the Language of the Mountain Jews is a student-led community project in Baku and Quba. Grandchildren record their grandparents, elders correct the words, and AI translates each story into Azerbaijani, Russian and English. As co-founder and Children’s Language Education Lead, I design game-based Juhuri lessons and run sessions for children from the Mountain Jewish community.',
       measuredTitle: 'Learning from family',
       measured:
-        'I create cards with family words and help children interview older relatives, so every child learns the language and also collects it, story by story, from their own family.',
+        'I create cards with family words and help 300 children interview older relatives, so each child learns the language and also collects it, story by story, from their own family.',
     },
   },
   {
@@ -465,41 +466,41 @@ export const projects: Project[] = [
     title: 'The Ministry of Unreachable Things',
     category: 'community',
     summary:
-      'A child-led design initiative where preschoolers find the obstacles in their day and draw inventions to fix them.',
+      'A child-led design project where preschoolers point out what they cannot reach, see or use, and older students turn their ideas into low-cost prototypes.',
     audience: 'Preschoolers at Liderland preschool',
     grades: 'Grade 11',
     time: `4${nb}hr/wk · 12${nb}wk/yr`,
     role: 'Co-founder · Preschool Engagement Lead',
     facts: [
-      { value: 'Hands-on workshops', label: 'preschoolers find the obstacles in their own day' },
-      { value: 'Drawn inventions', label: 'children draw fixes and suggest improvements' },
-      { value: 'A direct say', label: 'even for children too young to write' },
+      { value: 'Preschoolers as design experts', label: 'the world is built by tall people' },
+      { value: 'Toy shelves, door handles, sinks', label: 'what children point out they cannot reach or use' },
+      { value: 'Picture voting cards', label: 'so children who cannot read yet judge designs by pointing' },
     ],
     links: [{ label: 'unreachable-things.site', href: 'https://unreachable-things.site', kind: 'website' }],
     detail: {
       builtTitle: 'What I do',
       built:
-        'A child-led design initiative with Liderland preschool, giving young children a direct voice in solving accessibility problems. As co-founder and Preschool Engagement Lead, I build hands-on workshops where preschoolers find the obstacles in their own day, draw inventions to fix them and suggest improvements. I design playful activities and feedback sessions so that even children too young to write get a direct say in solving the accessibility problems they face.',
+        'A child-led design project with Liderland preschool. The world is built by tall people, so preschoolers act as the design experts, pointing out what they cannot reach, see or use, while older students turn their ideas into low-cost prototypes. As co-founder and Preschool Engagement Lead, I run hands-on workshops where preschoolers point out what they cannot reach or use: toy shelves set too high, door handles, sinks they need lifting to use. They draw inventions to fix them, and I designed picture voting cards so children who cannot read yet can judge our designs by pointing.',
     },
   },
   {
     slug: 'smart-fertilizer',
     title: 'Smart Fertilizer',
     category: 'environment',
-    summary: 'An autonomous smart fertilization system that helps farmers optimize fertilizer use and reduce waste.',
+    summary: 'An autonomous smart fertilizer that dispenses only when the soil needs it, so farmers waste less fertilizer.',
     audience: 'Farmers',
     grades: 'Grades 9–10',
     time: `4${nb}hr/wk · 10${nb}wk/yr`,
-    role: 'Team member · T.R.E.E Group',
+    role: 'Data pipeline · T.R.E.E Group',
     facts: [
-      { value: 'Soil moisture sensors + ESP32', label: 'monitor soil and trigger dispensing when needed' },
-      { value: 'Solar & piezoelectric', label: 'energy harvesting with supercapacitor storage' },
+      { value: 'Data pipeline', label: 'reads soil moisture from ESP32 sensors, logs each reading, triggers dispensing' },
+      { value: 'Solar & piezoelectric', label: 'energy stored in supercapacitors, little need for external power' },
     ],
     links: [{ label: 'treegroupco.com', href: 'https://treegroupco.com', kind: 'website' }],
     detail: {
-      builtTitle: 'What we built',
+      builtTitle: 'What I built',
       built:
-        'Our team, T.R.E.E Group, built an autonomous smart fertilization system that helps farmers optimize fertilizer use and reduce waste. Soil moisture sensors and an ESP32 microcontroller monitor soil conditions and trigger automated dispensing when needed. Solar and piezoelectric energy harvesting with supercapacitor storage reduces dependence on external power.',
+        'I built the data pipeline for our autonomous smart fertilizer: it reads soil moisture from sensors on an ESP32 microcontroller, logs each reading and triggers dispensing only when the soil needs it, so farmers waste less fertilizer. The system runs on solar and piezoelectric energy stored in supercapacitors, with little need for external power.',
     },
   },
   {
@@ -508,6 +509,7 @@ export const projects: Project[] = [
     category: 'environment',
     summary: 'A season observing bird migration routes on Pirallahi Island in the Caspian Sea, documented in photo reports.',
     grades: 'Grade 9',
+    time: `6${nb}hr/wk · 10${nb}wk/yr`,
     role: 'Observer and photographer',
     facts: [
       { value: 'Summer 2024', label: 'a season of observation on Pirallahi Island' },
@@ -518,7 +520,7 @@ export const projects: Project[] = [
     detail: {
       builtTitle: 'What I did',
       built:
-        'In summer 2024, I studied bird migration routes on Pirallahi Island in the Caspian Sea, observing the birds over the season and documenting what I saw through photographs. I organized these observations into photo reports, which the Azerbaijan National Academy of Sciences later published.',
+        'In summer 2024, I studied bird migration routes on Pirallahi Island in the Caspian Sea, observing the birds over the season and documenting what I saw through photographs. I organized these observations into photo reports, and the Azerbaijan National Academy of Sciences (ANAS) published them.',
     },
   },
 ];
@@ -551,11 +553,6 @@ export const academicHonors = [
     title: 'John Locke Institute Global Essay Prize: Commended',
     meta: 'Science & Technology essay · Grade 10 · International',
     note: 'An essay arguing that politeness toward AI matters because it rehearses habits we carry into human relationships.',
-  },
-  {
-    title: 'ANAS: Bird Migration Study on Pirallahi Island',
-    meta: 'Publication · Grade 9 · National',
-    note: 'In summer 2024 I studied bird migration routes on Pirallahi Island in the Caspian Sea and documented them in photo reports, which the Azerbaijan National Academy of Sciences published.',
   },
 ];
 
