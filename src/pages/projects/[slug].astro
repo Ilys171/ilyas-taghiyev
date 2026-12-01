@@ -93,9 +93,19 @@ const isNumber = (v: string) => /^\d/.test(v);
         <section class="block" aria-labelledby="s-recognition" data-reveal>
           <h2 id="s-recognition">Recognition</h2>
           <ul class="prose plain">
-            {p.recognition.map((r) => (
-              <li>{r}</li>
-            ))}
+            {p.recognition.map((r) =>
+              typeof r === 'string' ? (
+                <li>{r}</li>
+              ) : (
+                <li>
+                  {r.text}{' '}
+                  <a class="link ext watch" href={r.href} target="_blank" rel="noopener">
+                    {r.cta}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ),
+            )}
           </ul>
         </section>
       )
@@ -254,6 +264,13 @@ const isNumber = (v: string) => /^\d/.test(v);
     max-width: 64ch;
     font-size: var(--step-1);
     line-height: 1.55;
+  }
+  .watch {
+    display: inline-block;
+    padding-block: 0.7rem;
+    font-size: var(--step-0);
+    font-weight: 600;
+    white-space: nowrap;
   }
   .plain li + li {
     margin-top: var(--space-2);

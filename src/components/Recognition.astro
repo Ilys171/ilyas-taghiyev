@@ -43,10 +43,10 @@ const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
               const p = bySlug[m.project];
               return (
                 <li data-cat={p.category}>
-                  <a class="clip" href={m.href} target="_blank" rel="noopener noreferrer">
+                  <a class="clip" href={m.href} target="_blank" rel={m.action === 'Watch' ? 'noopener' : 'noopener noreferrer'}>
                     <span class="outlet">{m.outlet}</span>
                     <span class="what">{m.text}</span>
-                    <span class="go ext" aria-hidden="true">Read</span>
+                    <span class="go ext" aria-hidden="true">{m.action ?? 'Read'}</span>
                     <span class="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>

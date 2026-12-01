@@ -55,7 +55,8 @@ export interface Project {
   role: string;
   /** 2–3 key facts, exactly as in the CV. Non-number facts where the CV has no numbers. */
   facts: Fact[];
-  recognition?: string[];
+  /** A recognition line, or one with a link to watch/read it (e.g. a TV appearance). */
+  recognition?: (string | { text: string; href: string; cta: string })[];
   links: ExternalLink[];
   /** Project page story. Text only restates the CV. */
   detail: {
@@ -149,6 +150,9 @@ export const nav = [
   { href: '#contact', label: 'Contact' },
 ];
 
+/** Medeniyyet TV appearance (MathRoutes). A dub.sh short link, kept as-is for click tracking. */
+const medeniyyetTv = 'https://dub.sh/VVwntkP';
+
 const press = {
   kumihoAzertac: {
     label: 'AZERTAC',
@@ -196,7 +200,9 @@ export const projects: Project[] = [
       { value: '20', label: 'teen mentors trained' },
       { value: `3×${nb}a${nb}week`, label: 'sessions' },
     ],
-    recognition: ['Selected nationally to present MathRoutes on Medeniyyet TV'],
+    recognition: [
+      { text: 'Selected nationally to present MathRoutes on Medeniyyet TV', href: medeniyyetTv, cta: 'Watch on Medeniyyet TV' },
+    ],
     links: [{ label: 'mathroutes.vercel.app', href: 'https://mathroutes.vercel.app', kind: 'website' }],
     detail: {
       built:
@@ -607,7 +613,8 @@ export const honors: { title: string; project: string }[] = [
 ];
 
 /** Public media coverage with a link. */
-export const media: { outlet: string; text: string; href: string; project: string }[] = [
+export const media: { outlet: string; text: string; href: string; project: string; action?: 'Read' | 'Watch' }[] = [
+  { outlet: 'Medeniyyet TV', text: 'MathRoutes TV presentation', href: medeniyyetTv, project: 'mathroutes', action: 'Watch' },
   { outlet: 'AZERTAC', text: 'Kumiho Hunters at the South Korean Embassy', href: press.kumihoAzertac.href, project: 'kumiho-hunters' },
   { outlet: 'Uzbekistan News Gazette', text: 'Kumiho Hunters at the South Korean Embassy', href: press.kumihoGazette.href, project: 'kumiho-hunters' },
   { outlet: 'AZERTAC', text: 'ReHand Loom smart glove', href: press.rehandAzertac.href, project: 'rehand-loom' },
