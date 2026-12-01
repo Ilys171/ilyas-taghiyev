@@ -203,7 +203,10 @@ export const projects: Project[] = [
     recognition: [
       { text: 'Selected nationally to present MathRoutes on Medeniyyet TV', href: medeniyyetTv, cta: 'Watch on Medeniyyet TV' },
     ],
-    links: [{ label: 'mathroutes.vercel.app', href: 'https://mathroutes.vercel.app', kind: 'website' }],
+    links: [
+      { label: 'mathroutes.vercel.app', href: 'https://mathroutes.vercel.app', kind: 'website' },
+      { label: 'Watch on Medeniyyet TV', href: medeniyyetTv, kind: 'press' },
+    ],
     detail: {
       built:
         'A free math program for children with ADHD, ages 5–9. Children explore math through drawing, cutting and building. They create sequences with their own rules and challenge classmates to figure them out, practicing mathematical reasoning through play. I drew on Math-U-See and Beast Academy to create the hands-on tasks.',

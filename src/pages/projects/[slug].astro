@@ -118,7 +118,7 @@ const isNumber = (v: string) => /^\d/.test(v);
           <ul class="links">
             {p.links.map((l) => (
               <li>
-                <a class="button ext" href={l.href} target="_blank" rel="noopener noreferrer">
+                <a class="button ext" href={l.href} target="_blank" rel={l.href.startsWith('https://dub.sh/') ? 'noopener' : 'noopener noreferrer'}>
                   {l.kind === 'website' ? `Website · ${l.label}` : l.label}
                   <span class="sr-only"> (opens in a new tab)</span>
                 </a>
